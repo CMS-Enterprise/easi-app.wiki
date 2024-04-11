@@ -4,6 +4,24 @@ These likely will never be run again, but having a historical record of what was
 
 # History
 
+## 2024-04-11, Update owner of a specific System Intake
+### Description
+We got a [request in Slack](https://cmsgov.slack.com/archives/C0305U1014Y/p1711994674894859) to update the requester for a specific IT Gov request, as the original requester was leaving the org.
+
+### Script(s)
+```sql
+UPDATE system_intakes SET eua_user_id = 'REDACTED', requester = 'REDACTED' WHERE id = 'bb47a6d6-f66a-4b5a-b8e4-f9910593ff9a';
+UPDATE business_cases SET eua_user_id = 'REDACTED', requester = 'REDACTED' WHERE id = 'd0a23008-7881-4c31-9e02-6164724e9504';
+UPDATE system_intake_contacts SET eua_user_id = 'REDACTED' WHERE id = 'ae409ea8-8f43-4e99-8280-b3882fd47ce9';
+```
+
+I've `REDACTED` the EUA and Name changes here, but the ID's have been kept so we can always look back and see what was updated.
+
+### Test Data
+```sql
+N/A
+```
+
 ## 2024-01-18, Updating System Intakes to have LCID Retire Dates
 ### Description
 We ran this update in production in order to update System Intake records that were in the `NO_GOVERNANCE` status to have a LCID retire date associated with them. The reason for this is because, historically (in IT Gov V1), the IT Governance team would take the `Close Project` action (which results in setting a System Intake's status to `NO_GOVERNANCE` and creating an action of type `NO_GOVERNANCE_NEEDED`) in order to represent a "Retired" LCID, which, at the time, didn't exist as a concept.
