@@ -4,6 +4,25 @@ These likely will never be run again, but having a historical record of what was
 
 # History
 
+## 2024-05-29, Update owner of a specific System Intake
+### Description
+We got a [request in Slack](https://cmsgov.slack.com/archives/C0305U1014Y/p1717000217659729) to update the requester for a specific IT Gov request.
+
+### Script(s)
+```sql
+UPDATE system_intakes SET eua_user_id = 'REDACTED', requester = 'REDACTED' WHERE id = '64ffb28b-2ef4-49bd-a512-ff79e475db3b';
+UPDATE system_intake_contacts SET eua_user_id = 'REDACTED' WHERE id = '7b25b870-356d-4c6a-b70c-fc0083268d18';
+UPDATE system_intake_contacts SET eua_user_id = 'REDACTED' WHERE id = 'c210cfff-255c-4f9e-91e9-b42b4a8f6d83';
+```
+
+I've `REDACTED` the EUA and Name changes here, but the ID's have been kept so we can always look back and see what was updated.
+
+### Test Data
+```sql
+N/A
+```
+
+
 ## 2024-04-11, Update owner of a specific System Intake
 ### Description
 We got a [request in Slack](https://cmsgov.slack.com/archives/C0305U1014Y/p1711994674894859) to update the requester for a specific IT Gov request, as the original requester was leaving the org.
