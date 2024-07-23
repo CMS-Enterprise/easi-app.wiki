@@ -4,6 +4,26 @@ These likely will never be run again, but having a historical record of what was
 
 # History
 
+## 2024-07-23, Archive Test Data
+### Description
+We got a [request](https://jiraent.cms.gov/browse/EASI-4349) to remove/archive a bunch of test data in EASi Prod. The actual System Intake IDs have been omitted, but can be found in the Jira ticket.
+
+We decided to soft-delete these requests rather than hard-delete, since we don't have `ON CASCADE` for any of these tables, it would've made hard-deleting these rows a bit more difficult.
+
+### Script(s)
+```sql
+-- System Intakes
+UPDATE system_intakes SET archived_at = NOW(), updated_at = NOW() WHERE id IN (...)
+
+-- Business Cases
+UPDATE business_cases SET updated_at = NOW(), status = 'CLOSED' WHERE system_intake IN (...)
+```
+
+### Test Data
+```sql
+N/A
+```
+
 ## 2024-05-29, Update owner of a specific System Intake
 ### Description
 We got a [request in Slack](https://cmsgov.slack.com/archives/C0305U1014Y/p1717000217659729) to update the requester for a specific IT Gov request.
