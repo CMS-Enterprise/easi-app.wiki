@@ -4,6 +4,25 @@ These likely will never be run again, but having a historical record of what was
 
 # History
 
+## 2024-10-24, Update owner of a specific System Intake
+### Description
+We got a [request in Slack](https://cmsgov.slack.com/archives/C0305U1014Y/p1729792493677009) to update the requester for a specific IT Gov request.
+
+### Script(s)
+```sql
+UPDATE system_intakes SET eua_user_id = 'REDACTED', requester = 'REDACTED', business_owner = 'REDACTED' WHERE id = '81106e15-611c-43fa-99e5-d3b28192e80a';
+UPDATE system_intake_contacts SET eua_user_id = 'REDACTED' WHERE id = 'b869fbca-8f86-4049-8ad0-ab639589049f';
+UPDATE system_intake_contacts SET eua_user_id = 'REDACTED' WHERE id = 'c1a796f1-1e5c-4601-8c09-74b68f3fd994';
+
+```
+
+I've `REDACTED` the EUA and Name changes here, but the ID's have been kept so we can always look back and see what was updated.
+
+### Test Data
+```sql
+N/A
+```
+
 ## 2024-07-23, Archive Test Data
 ### Description
 We got a [request](https://jiraent.cms.gov/browse/EASI-4349) to remove/archive a bunch of test data in EASi Prod. The actual System Intake IDs have been omitted, but can be found in the Jira ticket.
