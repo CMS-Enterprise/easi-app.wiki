@@ -4,6 +4,31 @@ These likely will never be run again, but having a historical record of what was
 
 # History
 
+## 2025-05-01, Update TRB Lead Options
+We received a [request in Slack](https://cmsgov.slack.com/archives/C03BWN7SJD9/p1745516672255679) to update TRB Lead Options. 
+
+### Script(s)
+```sql
+BEGIN;
+
+DELETE FROM trb_lead_options
+WHERE eua_user_id IN ('REDACTED', 'REDACTED');
+
+INSERT INTO trb_lead_options (
+    id,
+    eua_user_id,
+    created_by
+) VALUES (
+    gen_random_uuid(), -- Generates a random UUID
+    'REDACTED',
+    'REDACTED' 
+);
+
+SELECT * from trb_lead_options
+COMMIT;
+
+```
+
 ## 2024-11-04, Update owner of a specific System Intake
 ### Description
 We got a [request in Slack](https://cmsgov.slack.com/archives/C0305U1014Y/p1730751589494649) to update the requester for a specific IT Gov request.
