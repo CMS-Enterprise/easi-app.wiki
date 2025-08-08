@@ -3,6 +3,24 @@ This page is meant to capture and document SQL queries/updates that we've run ag
 These likely will never be run again, but having a historical record of what was done can be helpful! If adding to this page, simply copy the example and paste it to the top of the list.
 
 # History
+## 2025-08-08, Update TRB Lead Options
+We received a [request in Slack](https://cmsgov.slack.com/archives/C03BWN7SJD9/p1754506233821829) to update TRB Lead Options. 
+
+### Script(s)
+```sql
+BEGIN;
+SELECT * FROM trb_lead_options;
+
+DELETE FROM trb_lead_options WHERE eua_user_id = 'REDACTED';
+SELECT * FROM trb_lead_options;
+
+INSERT INTO trb_lead_options (id, eua_user_id, created_by)
+VALUES (gen_random_uuid(), 'REDACTED', 'REDACTED');
+
+SELECT * FROM trb_lead_options;
+
+COMMIT;
+```
 
 ## 2025-05-01, Update TRB Lead Options
 We received a [request in Slack](https://cmsgov.slack.com/archives/C03BWN7SJD9/p1745516672255679) to update TRB Lead Options. 
