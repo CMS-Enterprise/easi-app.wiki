@@ -3,6 +3,51 @@ This page is meant to capture and document SQL queries/updates that we've run ag
 These likely will never be run again, but having a historical record of what was done can be helpful! If adding to this page, simply copy the example and paste it to the top of the list.
 
 # History
+
+## 2025-08-21, Update TRB Requester
+
+We received a [request in Slack](https://cmsgov.slack.com/archives/C03BWN7SJD9/p1755617171975899) to update the requester for a specific TB request. 
+
+```sql
+
+
+SELECT * FROM 
+TRB_request
+
+WHERE ID = '931d2540-840b-4765-8c6b-b20790fbc5de'
+
+SELECT * FROM 
+TRB_request_attendees
+
+WHERE trb_request_id = '931d2540-840b-4765-8c6b-b20790fbc5de'
+AND eua_user_id = 'READACTED'
+
+
+UPDATE TRB_request
+SET created_by = 'READACTED',
+modified_by = 'READACTED',
+modified_at = CURRENT_TIMESTAMP
+
+
+WHERE ID = '931d2540-840b-4765-8c6b-b20790fbc5de'
+RETURNING *
+
+
+UPDATE TRB_request_attendees
+
+SET 
+eua_user_id = 'READACTED',
+role = 'PRODUCT_OWNER',
+modified_by = 'READACTED',
+modified_at = CURRENT_TIMESTAMP
+
+WHERE trb_request_id = '931d2540-840b-4765-8c6b-b20790fbc5de'
+AND eua_user_id = 'READACTED'
+RETURNING *
+
+```
+
+
 ## 2025-08-08, Update TRB Lead Options
 We received a [request in Slack](https://cmsgov.slack.com/archives/C03BWN7SJD9/p1754506233821829) to update TRB Lead Options. 
 
